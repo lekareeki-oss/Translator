@@ -1,0 +1,29 @@
+﻿<Window x:Class="LexicalAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LexicalAnalyzer.Views"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+
+    <Grid>
+        <TabControl>
+            <TabItem Header="Исходный файл">
+                <local:PrepareFileView DataContext="{Binding PrepareFileVm}"></local:PrepareFileView>
+            </TabItem>
+
+            <TabItem Header="Таблица лексем">
+                <local:TokensTableView DataContext="{Binding TokensVm}"></local:TokensTableView>
+            </TabItem>
+
+            <TabItem Header="Синтаксическое дерево">
+                <local:SyntaxTreeView DataContext="{Binding SyntaxTreeVm}"></local:SyntaxTreeView>
+            </TabItem>
+
+            <TabItem Header="Триады и оптимизация">
+                <local:TriadsView DataContext="{Binding TriadsVm}"></local:TriadsView>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
